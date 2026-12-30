@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #080B18;
+  --color-superficie: #181F38;
+  --color-azul: #001AFF;
+  --color-verde: #00FF66;
+  --color-cian: #00B8FF;
+  --color-texto: #F8FAFC;
+  --color-gris: #CBD5E1;
+  --font-display: "Bricolage Grotesque", "Space Grotesk", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (min-width: 40rem) { html { scroll-padding-top: 4rem; } }
+
+body { @apply bg-fondo text-texto font-sans antialiased; }
+:focus-visible { outline: 2px solid var(--color-cian); outline-offset: 3px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-sm px-5 py-3 font-medium transition-[color,background-color,border-color,translate] duration-200 hover:-translate-y-0.5 active:translate-y-0; }
+  .btn-primario { @apply bg-azul text-texto hover:bg-[#0015cc]; }
+  .btn-secundario { @apply border border-texto/30 hover:border-azul; }
+  .enlace { @apply text-gris underline underline-offset-4 hover:text-texto transition-colors; }
+}
+
+@keyframes flotar {
+  50% { translate: 0 -10px; }
+}
+@keyframes entrar {
+  from { opacity: 0; translate: 0 16px; }
+}
+@keyframes cinta-infinita {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flotar { animation: flotar 6s ease-in-out infinite; }
+  .entrada { animation: entrar 0.7s ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+  .btn:hover { translate: none; }
+}
