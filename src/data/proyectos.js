@@ -39,8 +39,8 @@ export const proyectos = [
     descripcion: 'Este portfolio: una web adaptable para presentar mi formación y mis proyectos, con navegación por secciones y animaciones que respetan las preferencias de movimiento.',
     nota: 'Proyecto en constante evolución, con ayuda de herramientas de desarrollo asistido.',
     tecnologias: ['React', 'Tailwind CSS', 'Vite'],
-    accion: 'Ver código',
-    url: null,
+    accion: 'Ver portfolio',
+    url: 'https://nayara-labs.vercel.app/',
     captura: '/capturas/nayaralabs.png',
   },
 ]
